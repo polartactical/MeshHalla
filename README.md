@@ -279,4 +279,22 @@ This runs the upstream fake-radio protocol regression test. It does not replace 
 
 ## Offline map pack creator (desktop)
 
-The standalone [MeshHalla Map Creator](https://github.com/polartactical/MeshHalla-MapCreator) now lives in its own repository. It selects a region and renders Android-compatible raster PMTiles from a local Protomaps map archive or an official regional archive extract. It includes a Windows setup script, a region-selection GUI, a command-line interface, and a network-free synthetic test fixture. No Android application build is required to use the creator. Its source, documentation, issues and future releases are maintained independently; existing PMTiles packs remain compatible.
+**[MeshHalla Map Creator — source, setup and documentation](https://github.com/polartactical/MeshHalla-MapCreator)**
+
+The Map Creator is a standalone desktop application, maintained and versioned independently of MeshHalla Android. It creates **raster PMTiles v3** offline basemaps compatible with MeshHalla 0.5.0. No Android build, Node.js, or API key is required.
+
+- Select a geographic region and zoom range using the graphical interface, or run the command-line tool.
+- Render dark or light 256 × 256 PNG tiles from a local Protomaps vector archive or an official regional extract. Remote extraction requires the official PMTiles CLI.
+- Preview the generated pack before transferring it to the phone. The creator limits requests to 35,000 tiles, zoom levels 0–15, and the Android 2 GiB archive limit.
+
+### Windows quick start
+
+1. Install Python 3.12 with Tcl/Tk.
+2. Clone or download the [Map Creator repository](https://github.com/polartactical/MeshHalla-MapCreator).
+3. Run `setup-windows.bat` once, then `start-windows.bat`.
+4. Select the map source, area, zoom range and output file; generate the `.pmtiles` archive.
+5. Transfer the archive to the Android device and import it using **MAP → Basemap → Import PMTiles → Use map**.
+
+For CLI usage, remote extraction requirements, attribution and limits, see the [Map Creator README](https://github.com/polartactical/MeshHalla-MapCreator#readme). Report desktop-tool issues in the [Map Creator issue tracker](https://github.com/polartactical/MeshHalla-MapCreator/issues).
+
+Existing offline packs remain compatible.
