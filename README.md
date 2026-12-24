@@ -1,6 +1,6 @@
 # MeshHalla (Android)
 
-**[Download MeshHalla 0.5.0 (APK)](https://github.com/polartactical/MeshHalla/releases/download/v0.5.0/MeshHalla-0.5.0.apk)** · [Latest release and assets](https://github.com/polartactical/MeshHalla/releases/latest)
+**[Download MeshHalla 0.5.0 (APK)](https://github.com/polartactical/MeshHalla/releases/download/v0.5.0/MeshHalla-0.5.0.apk)** · [Latest release and assets](https://github.com/polartactical/MeshHalla/releases/latest) · [MeshHalla Map Creator](https://github.com/polartactical/MeshHalla-MapCreator)
 
 Native Android companion client for MeshCore Companion Radio, formerly MESHTop Android and based on the user-supplied MESHTop upstream source snapshot. Current release: **0.5.0** (versionCode 47). [Release notes](docs/RELEASE_NOTES.md) · [Local release signing](docs/RELEASE_SIGNING.md).
 
@@ -12,7 +12,7 @@ This is the clean MeshHalla repository. It is based on the owner-tested [MESHTop
 
 MeshHalla adopts an original MH mesh-network launcher mark with dark background, teal mesh and light monogram. Adaptive launcher resources support Android launcher masks and an Android 13+ monochrome themed icon. Application settings → About MeshHalla displays version/build details, explicit project and attribution links, and the original upstream MIT license, notice and credits packaged as offline assets. The older upstream credits describe some desktop/firmware components that are not compiled into MeshHalla. About also includes the offline privacy notice and direct Android dependency inventory. See [privacy](PRIVACY.md) and the [release checklist](docs/RELEASE_CHECKLIST.md) for remaining verification before distribution.
 
-The package/namespace and application ID (`org.meshtop.android`, debug suffix `.debug`), local database and preference names, map pack storage, protocol implementation and debug export format identifier `MESHTop-debug-export` are unchanged. Display names and suggested traffic CSV filenames use MeshHalla. Existing installations can update in place when signed with the same key; no data migration or uninstall is required. Original MESHTop upstream and Map Pack Creator remain separate.
+The package/namespace and application ID (`org.meshtop.android`, debug suffix `.debug`), local database and preference names, map pack storage, protocol implementation and debug export format identifier `MESHTop-debug-export` are unchanged. Display names and suggested traffic CSV filenames use MeshHalla. Existing installations can update in place when signed with the same key; no data migration or uninstall is required. Original MESHTop upstream and the [MeshHalla Map Creator](https://github.com/polartactical/MeshHalla-MapCreator) remain separate projects.
 
 Owner acceptance: compile locally, upgrade using the existing signing key, verify launcher name/icon in portrait/landscape, adaptive and themed icon if supported; open About, each offline notice and return using Back; inspect version, project links, map/messages/history, favorites, settings, and offline packs. The owner reported PR #47 looking good but did not test switching to another RF frequency. Actual frequency switching and read-back remain unverified. PR #48 and #49 were owner-tested; the owner confirmed that the PR #49 debug APK and signed release APK worked. PR #50 encountered an AGP/Gradle compatibility error before plugin configuration. PR #51 pins the Gradle runtime to the AGP 8.9.2 baseline. The owner confirmed the corrected debug, release and signing workflow works after restoring Java 17 and AGP 8.9.2 locally. The clean repository's 0.5.0 signed upgrade and complete dependency notice review remain final acceptance items.
 
@@ -43,9 +43,9 @@ The app discovers MeshCore radios, connects over Nordic UART, completes the comp
 
 ## Offline maps (0.4.0-24)
 
-MAP → Basemap → Import PMTiles accepts local **raster PMTiles v3** archives (PNG, JPEG or WebP, 256 px tiles, up to 2 GiB per archive). This includes the PNG packs created by the original [MESHTop map pack maker](https://github.com/HamRadioDude/MESHTop/tree/main/tools/mappack). Vector PMTiles, MBTiles and simultaneous mosaicking of several packs are not included in this increment.
+MAP → Basemap → Import PMTiles accepts local **raster PMTiles v3** archives (PNG, JPEG or WebP, 256 px tiles, up to 2 GiB per archive). This includes PNG packs created by the standalone [MeshHalla Map Creator](https://github.com/polartactical/MeshHalla-MapCreator) and the original [MESHTop map pack maker](https://github.com/HamRadioDude/MESHTop/tree/main/tools/mappack). Vector PMTiles, MBTiles and simultaneous mosaicking of several packs are not included in this increment.
 
-1. Zoom to an area in MAP and use Basemap → Copy visible-region command, or choose an area in the original PC tool. The copied command selects a bounded zoom range; it does not start a network transfer. Run it in the original repository's `tools/mappack` folder after preparing the tool; adding `--dry-run` previews the tile count.
+1. Choose an area and zoom range in the standalone [MeshHalla Map Creator](https://github.com/polartactical/MeshHalla-MapCreator) desktop tool and generate a raster pack. Alternatively, zoom to an area in MAP and use Basemap → Copy visible-region command. In MeshHalla 0.5.0 this still produces the legacy Node.js command for the original MESHTop repository's `tools/mappack` folder; it does not start a network transfer. To use the standalone Python creator instead, transfer the copied bbox and zoom range to its GUI or `pack.py` CLI as described in its README.
 2. Copy the resulting `.pmtiles` file to the phone; choose Import PMTiles using Android's document picker.
 3. Select **Use map**. The app makes a private, persistent copy and fits to the pack's coverage. One pack is active at a time.
 4. With mobile data/Wi-Fi disabled and Bluetooth left on, the local style loads without network resources. Markers, routes and labels remain independent of the basemap. Outside coverage the background is blank; no online tile requests are made in offline mode.
@@ -279,4 +279,22 @@ This runs the upstream fake-radio protocol regression test. It does not replace 
 
 ## Offline map pack creator (desktop)
 
-The independent [MESHTop Map Pack Creator](tools/map-pack-creator/README.md) selects a region and renders Android-compatible raster PMTiles from a local Protomaps map archive or an official regional archive extract. It includes a Windows setup script, a region-selection GUI, a command-line interface, and a network-free synthetic test fixture. No Android application build is required to use the creator.
+**[MeshHalla Map Creator — source, setup and documentation](https://github.com/polartactical/MeshHalla-MapCreator)**
+
+The Map Creator is a standalone desktop application, maintained and versioned independently of MeshHalla Android. It creates **raster PMTiles v3** offline basemaps compatible with MeshHalla 0.5.0. No Android build, Node.js, or API key is required.
+
+- Select a geographic region and zoom range using the graphical interface, or run the command-line tool.
+- Render dark or light 256 × 256 PNG tiles from a local Protomaps vector archive or an official regional extract. Remote extraction requires the official PMTiles CLI.
+- Preview the generated pack before transferring it to the phone. The creator limits requests to 35,000 tiles, zoom levels 0–15, and the Android 2 GiB archive limit.
+
+### Windows quick start
+
+1. Install Python 3.12 with Tcl/Tk.
+2. Clone or download the [Map Creator repository](https://github.com/polartactical/MeshHalla-MapCreator).
+3. Run `setup-windows.bat` once, then `start-windows.bat`.
+4. Select the map source, area, zoom range and output file; generate the `.pmtiles` archive.
+5. Transfer the archive to the Android device and import it using **MAP → Basemap → Import PMTiles → Use map**.
+
+For CLI usage, remote extraction requirements, attribution and limits, see the [Map Creator README](https://github.com/polartactical/MeshHalla-MapCreator#readme). Report desktop-tool issues in the [Map Creator issue tracker](https://github.com/polartactical/MeshHalla-MapCreator/issues).
+
+Existing offline packs remain compatible.
