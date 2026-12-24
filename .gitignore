@@ -1,0 +1,21 @@
+# Machine-specific Android/Gradle outputs and credentials
+.gradle/
+.idea/
+*.iml
+local.properties
+build/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+*.apks
+*.jks
+*.keystore
+key.properties
+keystore.properties
+.DS_Store
+Thumbs.db
+
+# Local IDE daemon criteria and backups; select JDK 17 in Android Studio.
+/gradle/gradle-daemon-jvm.properties
+/gradle/gradle-daemon-jvm.properties.bak
