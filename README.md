@@ -1,6 +1,8 @@
 # MeshHalla (Android)
 
-Native Android companion client for MeshCore Companion Radio, formerly MESHTop Android and based on the user-supplied MESHTop upstream source snapshot. Current stable-version source: **0.5.0** (versionCode 47). Final clean-checkout and signed APK acceptance pending. [Release notes](docs/RELEASE_NOTES.md) · [Local release signing](docs/RELEASE_SIGNING.md).
+**[Download MeshHalla 0.5.0 (APK)](https://github.com/polartactical/MeshHalla/releases/download/v0.5.0/MeshHalla-0.5.0.apk)** · [Latest release and assets](https://github.com/polartactical/MeshHalla/releases/latest)
+
+Native Android companion client for MeshCore Companion Radio, formerly MESHTop Android and based on the user-supplied MESHTop upstream source snapshot. Current release: **0.5.0** (versionCode 47). [Release notes](docs/RELEASE_NOTES.md) · [Local release signing](docs/RELEASE_SIGNING.md).
 
 ## Source provenance
 
